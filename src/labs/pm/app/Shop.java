@@ -27,20 +27,21 @@ public class Shop {
 
         try {
             ProductManager pm = new ProductManager("es-ES");
-            System.setProperty("java.locale.providers", "HOST,CLDR");
+//            System.setProperty("java.locale.providers", "HOST,CLDR");
 
 //            Product p1 = pm.createProduct(101, "Tea", BigDecimal.valueOf(1.99), Rating.NOT_RATED);
 
-            pm.parseProduct("F,101,tea,1.99,0,2021-09-21");
-            pm.printProductReport(101);
-            pm.parseReview("101,4,Nice hot cup of tea");
-//            pm.parseReview("Despues de esto nos vamos para casa");
-//        p1 = pm.reviewProduct(101, Rating.FOUR_STAR, "Nice hot cup of tea");
-//        p1 = pm.reviewProduct(p1, Rating.TWO_STAR, "Rather weak tea");
-//        p1 = pm.reviewProduct(p1, Rating.FOUR_STAR, "Fine tea");
-//        p1 = pm.reviewProduct(p1, Rating.FOUR_STAR, "Good tea");
-//        p1 = pm.reviewProduct(p1, Rating.FIVE_STAR, "Perfect tea");
-//        p1 = pm.reviewProduct(p1, Rating.THREE_STAR, "Just add some lemon");
+//            pm.parseProduct("D,101,tea,1.99,0,21/09/21");
+//            pm.printProductReport(101);
+//            pm.parseReview("101,4,Nice hot cup of tea");
+           // pm.parseReview("Despues de esto nos vamos para casa");
+
+//            pm.parseReview("101,4, Nice hot cup of tea");
+//            pm.parseReview("101,1, Rather weak tea");
+//            pm.parseReview("101,1, Fine tea");
+//            pm.parseReview("101,5, Good tea");
+//            pm.parseReview("101,4, Perfect tea");
+//            pm.parseReview("101,3, Just add some lemon");
             pm.printProductReport(101);
 
 
@@ -50,7 +51,7 @@ public class Shop {
 //        p2 = pm.reviewProduct(102, Rating.ONE_STAR, "Where is the milk?!");
 //        p2 = pm.reviewProduct(102, Rating.FIVE_STAR,
 //                "It's perfect with ten spoons of sugar!");
-//        pm.printProductReport(102);
+        pm.printProductReport(102);
 //
 //
 //
@@ -61,7 +62,7 @@ public class Shop {
 //        p3 = pm.reviewProduct(103, Rating.FOUR_STAR,
 //                "Good, but I've expected more chocolate");
 //        p3 = pm.reviewProduct(103, Rating.FIVE_STAR, "This cake is perfect!");
-//        pm.printProductReport(103);
+        pm.printProductReport(103);
 //
 //
 //
@@ -71,13 +72,13 @@ public class Shop {
 //                LocalDate.now());
 //        p4 = pm.reviewProduct(104, Rating.THREE_STAR, "Just another cookie");
 //        p4 = pm.reviewProduct(104, Rating.THREE_STAR, "Ok");
-//        pm.printProductReport(104);
+        pm.printProductReport(104);
 //
 //        Product p5 = pm.createProduct(105, "Hot Chocolate",
 //                BigDecimal.valueOf(2.50), Rating.NOT_RATED);
 //        p5 = pm.reviewProduct(105, Rating.FOUR_STAR, "Tasty!");
 //        p5 = pm.reviewProduct(105, Rating.FOUR_STAR, "No bad at all");
-//        pm.printProductReport(105);
+        pm.printProductReport(105);
 //
 //
 //
@@ -89,8 +90,19 @@ public class Shop {
 //        p6 = pm.reviewProduct(106, Rating.THREE_STAR, "Better then cookie");
 //        p6 = pm.reviewProduct(106, Rating.TWO_STAR, "Too bitter");
 //        p6 = pm.reviewProduct(106, Rating.ONE_STAR, "I don't get it!");
-//        pm.printProductReport(106);
+        pm.printProductReport(106);
 
+        pm.createProduct(164,"Kombucha", BigDecimal.valueOf(1.99), Rating.NOT_RATED);
+        pm.reviewProduct(164, Rating.TWO_STAR,"looks like tea but easy");
+        pm.reviewProduct(164, Rating.FIVE_STAR,"no looks like tea but easy");
+        pm.reviewProduct(164, Rating.FOUR_STAR,"no shit");
+        pm.reviewProduct(164, Rating.ONE_STAR,"shit");
+
+        pm.dumpData();
+    //    pm.restoreData();
+
+        pm.printProducts(p -> p.getPrice().floatValue() < 2, (p1, p2)
+        -> p2.getRating().ordinal() - p1.getRating().ordinal());
 
 //        for (Product p: pm.products.keySet()){
 //            System.out.println("Reseñas de " + p);
