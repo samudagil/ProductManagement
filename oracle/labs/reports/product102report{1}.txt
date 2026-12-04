@@ -1,0 +1,5 @@
+Coffee, Price : $1.99, Rating: ★★★☆☆, Best Before: 12/4/26, ●
+Review : ★★★★★	It's perfect with ten spoons of sugar!
+Review : ★★★☆☆	Coffee was ok
+Review : ★★☆☆☆	Where is the milk?!
+Review : ☆☆☆☆☆	Yet another review

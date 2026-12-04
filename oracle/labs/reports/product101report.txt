@@ -1,0 +1,7 @@
+Tea, Precio: 1,99 €, Puntuación: ☆☆☆☆☆, Consumir antes del: 30/11/26, ●
+Reseña: ★★★★★	Is the best hot cup of tea i drink in all my life
+Reseña: ★★★★☆	Nice hot cup of tea
+Reseña: ★★★☆☆	Really good
+Reseña: ★★☆☆☆	Not bad
+Reseña: ★☆☆☆☆	Meh
+Reseña: ★☆☆☆☆	No esta tan bueno

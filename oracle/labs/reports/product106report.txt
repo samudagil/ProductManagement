@@ -1,0 +1,5 @@
+Chocolate, Precio: 2,50 €, Puntuación: ☆☆☆☆☆, Consumir antes del: 28/11/26, ○
+Reseña: ★★★★☆	Better then cookie
+Reseña: ★★☆☆☆	Too sweet
+Reseña: ★★☆☆☆	Too bitter
+Reseña: ★☆☆☆☆	I don't get it!

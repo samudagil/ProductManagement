@@ -9,6 +9,11 @@ import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
+import java.util.concurrent.*;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
@@ -26,114 +31,74 @@ public class Shop {
 
 
         try {
-            ProductManager pm = new ProductManager("es-ES");
-//            System.setProperty("java.locale.providers", "HOST,CLDR");
+         ProductManager pm = ProductManager.getInstance();
+         AtomicInteger clientCount = new AtomicInteger(0);
+         Callable<String> client = () ->{
+             String clientId = "Client "+clientCount.incrementAndGet();
+             String threadName = Thread.currentThread().getName();
+             int productId = ThreadLocalRandom.current().nextInt(63)+101;
+             String languageTag =
+                     ProductManager.getSupportedLocales()
+                                   .stream()
+                                   .skip(ThreadLocalRandom.current().nextInt(4))
+                                   .findFirst().get();
 
-//            Product p1 = pm.createProduct(101, "Tea", BigDecimal.valueOf(1.99), Rating.NOT_RATED);
+             StringBuilder log = new StringBuilder();
+             log.append(clientId+" "+threadName+"\n-\tstart of log\t-\n");
+             //calls to ProductManager methods will be added here
 
-//            pm.parseProduct("D,101,tea,1.99,0,21/09/21");
-//            pm.printProductReport(101);
-//            pm.parseReview("101,4,Nice hot cup of tea");
-           // pm.parseReview("Despues de esto nos vamos para casa");
+             log.append(pm.getDiscount(languageTag)
+                     .entrySet()
+                     .stream()
+                     .map(entry ->entry.getKey()+"\t"+entry.getValue())
+                     .collect(Collectors.joining("\n")));
 
-//            pm.parseReview("101,4, Nice hot cup of tea");
-//            pm.parseReview("101,1, Rather weak tea");
-//            pm.parseReview("101,1, Fine tea");
-//            pm.parseReview("101,5, Good tea");
-//            pm.parseReview("101,4, Perfect tea");
-//            pm.parseReview("101,3, Just add some lemon");
-            pm.printProductReport(101);
+             Product product = pm.reviewProduct(productId,
+                                Rateable.convert(ThreadLocalRandom.current().nextInt(4))
+                                , "Yet another review");
 
+            log.append((product != null) ? "\nProduct "+ productId +" reviewd\n":
+                    "\nProduct "+ productId + " not reviewd\n");
 
-//        Product p2 = pm.createProduct(102, "Coffee",
-//                BigDecimal.valueOf(1.99), Rating.NOT_RATED);
-//        p2 = pm.reviewProduct(102, Rating.THREE_STAR, "Coffee was ok");
-//        p2 = pm.reviewProduct(102, Rating.ONE_STAR, "Where is the milk?!");
-//        p2 = pm.reviewProduct(102, Rating.FIVE_STAR,
-//                "It's perfect with ten spoons of sugar!");
-        pm.printProductReport(102);
-//
-//
-//
-//        Product p3 = pm.createProduct(103, "Cake",
-//                BigDecimal.valueOf(3.99), Rating.NOT_RATED,
-//                LocalDate.now().plusDays(2));
-//        p3 = pm.reviewProduct(103, Rating.FIVE_STAR, "Very nice cake");
-//        p3 = pm.reviewProduct(103, Rating.FOUR_STAR,
-//                "Good, but I've expected more chocolate");
-//        p3 = pm.reviewProduct(103, Rating.FIVE_STAR, "This cake is perfect!");
-        pm.printProductReport(103);
-//
-//
-//
-//
-//        Product p4 = pm.createProduct(104, "Cookie",
-//                BigDecimal.valueOf(2.99), Rating.NOT_RATED,
-//                LocalDate.now());
-//        p4 = pm.reviewProduct(104, Rating.THREE_STAR, "Just another cookie");
-//        p4 = pm.reviewProduct(104, Rating.THREE_STAR, "Ok");
-        pm.printProductReport(104);
-//
-//        Product p5 = pm.createProduct(105, "Hot Chocolate",
-//                BigDecimal.valueOf(2.50), Rating.NOT_RATED);
-//        p5 = pm.reviewProduct(105, Rating.FOUR_STAR, "Tasty!");
-//        p5 = pm.reviewProduct(105, Rating.FOUR_STAR, "No bad at all");
-        pm.printProductReport(105);
-//
-//
-//
-//
-//        Product p6 = pm.createProduct(106, "Chocolate",
-//                BigDecimal.valueOf(2.50), Rating.NOT_RATED,
-//                LocalDate.now().plusDays(3));
-//        p6 = pm.reviewProduct(106, Rating.TWO_STAR, "Too sweet");
-//        p6 = pm.reviewProduct(106, Rating.THREE_STAR, "Better then cookie");
-//        p6 = pm.reviewProduct(106, Rating.TWO_STAR, "Too bitter");
-//        p6 = pm.reviewProduct(106, Rating.ONE_STAR, "I don't get it!");
-        pm.printProductReport(106);
+            pm.printProductReport(productId, languageTag, clientId);
 
-        pm.createProduct(164,"Kombucha", BigDecimal.valueOf(1.99), Rating.NOT_RATED);
-        pm.reviewProduct(164, Rating.TWO_STAR,"looks like tea but easy");
-        pm.reviewProduct(164, Rating.FIVE_STAR,"no looks like tea but easy");
-        pm.reviewProduct(164, Rating.FOUR_STAR,"no shit");
-        pm.reviewProduct(164, Rating.ONE_STAR,"shit");
+            log.append(clientId+" Generated report for "+ productId + " product");
 
-        pm.dumpData();
-    //    pm.restoreData();
+            log.append("\n-\tend of log\t-\n");
+            return log.toString();
 
-        pm.printProducts(p -> p.getPrice().floatValue() < 2, (p1, p2)
-        -> p2.getRating().ordinal() - p1.getRating().ordinal());
-
-//        for (Product p: pm.products.keySet()){
-//            System.out.println("Reseñas de " + p);
-//            for (Review r : pm.products.get(p)){
-//                System.out.println("\t" + r);
-//            }
-//
-//        }
-//        pm.printProducts((pr1,pr2)->
-//                        pr1.getRating().ordinal() -
-//                        pr2.getRating().ordinal());
-
-//        pm.printProducts((pr1,pr2)->
-//                        pr2.getPrice().compareTo(pr1.getPrice()));
-
-//        pm.printProducts(p -> p.getPrice().floatValue() < 2,
-//                (pr1,pr2) -> pr2.getRating().ordinal()-pr1.getRating().ordinal());
+         };
 
 
-//        Comparator<Product> priceSorter = (pr1, pr2)->
-//                pr2.getPrice().compareTo(pr1.getPrice());
-//        Comparator<Product> ratingSorter = (pr1,pr2)->
-//                pr2.getRating().ordinal() -
-//                            pr1.getRating().ordinal();
-//        pm.printProducts(p -> p.getPrice().floatValue() <3,
-//                    priceSorter);
-//        pm.printProducts(p -> p.getPrice().floatValue() <4,
-//                ratingSorter.thenComparing(priceSorter).reversed());
+
+         List<Callable<String>> clients = Stream.generate(() ->client)
+                 .limit(5)
+                 .collect(Collectors.toList());
+
+         ExecutorService executorService = Executors.newFixedThreadPool(3);
+
+         List<Future<String>> results = executorService.invokeAll(clients);
+
+         executorService.shutdownNow();
+
+         results.stream().forEach(result -> {
+             try {
+                 System.out.println(result.get());
+             }catch (InterruptedException | ExecutionException e){
+                 Logger.getLogger(Shop.class.getName())
+                         .log(Level.SEVERE, "Error retrieving client log", e);
+             }
+         });
+
+
+
+
+
 
         } catch (ProductManagerException e) {
-            Throwable cause = e.getCause();
+            Logger.getLogger(Shop.class.getName()).log(Level.WARNING, "Error en el formato de producto", e);
+        }catch (InterruptedException e){
+            Logger.getLogger(Shop.class.getName()).log(Level.SEVERE, "Error retrieving client log", e);
         }
 
     }
